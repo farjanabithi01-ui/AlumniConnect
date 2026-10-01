@@ -1,0 +1,263 @@
+﻿```cshtml
+@model AlumniNetworking.Web.ViewModels.FriendViewModel
+
+@{
+    ViewData["Title"] = "View Profile";
+}
+
+<div class="view-profile-page">
+
+    <div class="view-profile-container">
+
+        <!-- Profile Header -->
+        <div class="profile-hero">
+
+            <div class="profile-avatar-wrapper">
+
+                @if (!string.IsNullOrEmpty(Model.ProfileImage))
+                {
+                    <img src="@Model.ProfileImage"
+                         alt="@Model.Name"
+                         class="profile-avatar" />
+                }
+                else
+                {
+                    <div class="profile-default-avatar">
+                        👤
+                    </div>
+                }
+
+            </div>
+
+
+            <h1 class="profile-name">
+                @Model.Name
+            </h1>
+
+
+            @if (Model.UserType == "Student")
+            {
+                <span class="profile-type student-type">
+                    Student
+                </span>
+            }
+            else
+            {
+                <span class="profile-type alumni-type">
+                    Alumni
+                </span>
+            }
+
+
+            @if (!string.IsNullOrEmpty(Model.Department))
+            {
+                <p class="profile-department">
+                    🎓 @Model.Department
+                </p>
+            }
+
+        </div>
+
+
+        <!-- Main Information -->
+        <div class="profile-content">
+
+            <!-- Personal Information -->
+            <section class="profile-section">
+
+                <div class="section-title">
+
+                    <div class="section-icon">
+                        👤
+                    </div>
+
+                    <div>
+                        <h3>Personal Information</h3>
+                        <p>Basic information about this person</p>
+                    </div>
+
+                </div>
+
+
+                <div class="information-grid">
+
+                    @if (Model.UserType == "Student")
+                    {
+                        <div class="information-item">
+
+                            <span class="information-label">
+                                Student ID
+                            </span>
+
+                            <span class="information-value">
+                                @Model.StudentId
+                            </span>
+
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="information-item">
+
+                            <span class="information-label">
+                                Alumni ID
+                            </span>
+
+                            <span class="information-value">
+                                @Model.AlumniId
+                            </span>
+
+                        </div>
+
+
+                        <div class="information-item">
+
+                            <span class="information-label">
+                                Graduation Year
+                            </span>
+
+                            <span class="information-value">
+                                @Model.GraduationYear
+                            </span>
+
+                        </div>
+                    }
+
+
+                    <div class="information-item">
+
+                        <span class="information-label">
+                            Email
+                        </span>
+
+                        <span class="information-value email-value">
+                            @Model.Email
+                        </span>
+
+                    </div>
+
+
+                    @if (Model.UserType == "Alumni")
+                    {
+                        @if (!string.IsNullOrEmpty(Model.CurrentJob))
+                        {
+                            <div class="information-item">
+
+                                <span class="information-label">
+                                    Current Job
+                                </span>
+
+                                <span class="information-value">
+                                    💼 @Model.CurrentJob
+                                </span>
+
+                            </div>
+                        }
+
+
+                        @if (!string.IsNullOrEmpty(Model.Company))
+                        {
+                            <div class="information-item">
+
+                                <span class="information-label">
+                                    Company
+                                </span>
+
+                                <span class="information-value">
+                                    🏢 @Model.Company
+                                </span>
+
+                            </div>
+                        }
+                    }
+
+                </div>
+
+            </section>
+
+
+            <!-- Skills -->
+            @if (!string.IsNullOrEmpty(Model.Skills))
+            {
+                <section class="profile-section">
+
+                    <div class="section-title">
+
+                        <div class="section-icon">
+                            💡
+                        </div>
+
+                        <div>
+                            <h3>Skills</h3>
+                            <p>Professional and technical skills</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="skills-box">
+                        @Model.Skills
+                    </div>
+
+                </section>
+            }
+
+
+            <!-- About -->
+            @if (!string.IsNullOrEmpty(Model.Bio))
+            {
+                <section class="profile-section">
+
+                    <div class="section-title">
+
+                        <div class="section-icon">
+                            📝
+                        </div>
+
+                        <div>
+                            <h3>About</h3>
+                            <p>A little more about this person</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="bio-box">
+                        @Model.Bio
+                    </div>
+
+                </section>
+            }
+
+        </div>
+
+
+        <!-- Actions -->
+        <div class="profile-actions">
+
+            <a asp-controller="Message"
+               asp-action="Send"
+               asp-route-receiverEmail="@Model.Email"
+               class="profile-message-btn">
+
+                <span>💬</span>
+                Message
+
+            </a>
+
+
+            <a asp-controller="Friends"
+               asp-action="FindPeople"
+               class="profile-back-btn">
+
+                <span>←</span>
+                Back to Find People
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+```

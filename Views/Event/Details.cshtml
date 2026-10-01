@@ -1,0 +1,88 @@
+﻿@model AlumniNetworking.Web.Models.Event
+
+@{
+    ViewData["Title"] = "Event Details";
+}
+
+<div class="container mt-4">
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Message"]
+        </div>
+    }
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card shadow-sm">
+
+                <div class="card-body">
+
+                    <h2 class="mb-3">
+                        @Model.Title
+                    </h2>
+
+                    <hr />
+
+                    <div class="mb-3">
+                        <strong>📅 Date & Time</strong>
+                        <p class="mt-1">
+                            @Model.EventDate.ToString("dd MMMM yyyy, hh:mm tt")
+                        </p>
+                    </div>
+
+                    <div class="mb-3">
+                        <strong>📍 Location</strong>
+                        <p class="mt-1">
+                            @Model.Location
+                        </p>
+                    </div>
+
+                    <div class="mb-3">
+                        <strong>👤 Organized By</strong>
+                        <p class="mt-1">
+                            @Model.OrganizedBy
+                        </p>
+                    </div>
+
+                    <div class="mb-4">
+                        <strong>📝 Description</strong>
+                        <p class="mt-1">
+                            @Model.Description
+                        </p>
+                    </div>
+
+                           @if (Context.Session.GetString("UserType") == "Student" ||
+                            Context.Session.GetString("UserType") == "Alumni")
+                            {
+                        <form asp-controller="Event"
+                              asp-action="Register"
+                              method="post">
+
+                            <input type="hidden"
+                                   name="eventId"
+                                   value="@Model.Id" />
+
+                            <button type="submit"
+                                    class="btn btn-primary">
+                                Register for Event
+                            </button>
+
+                        </form>
+                    }
+
+                    <a asp-action="Index"
+                       class="btn btn-secondary">
+                        ← Back to Events
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>

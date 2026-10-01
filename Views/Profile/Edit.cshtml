@@ -1,0 +1,220 @@
+﻿
+@model AlumniNetworking.Web.Models.Student
+
+@{
+    ViewData["Title"] = "Edit Profile";
+    ViewData["HideNavbar"] = "true";
+}
+
+
+
+    <!-- MAIN -->
+    <main class="profile-main">
+
+        <div class="profile-topbar">
+
+            <div>
+                <h1>Edit Profile</h1>
+                <p>Update your personal information</p>
+            </div>
+
+        </div>
+
+
+        <!-- PROFILE EDIT CARD -->
+        <section class="edit-profile-card">
+
+            <div class="edit-profile-header">
+
+                <div class="edit-icon">
+                    ✏️
+                </div>
+
+                <div>
+                    <h2>Personal Information</h2>
+                    <p>
+                        Keep your profile information up to date.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <form asp-action="Edit"
+                  method="post"
+                  class="edit-profile-form">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger validation-summary">
+                </div>
+
+
+
+            <!-- PROFILE IMAGE -->
+            <div class="edit-card">
+
+                <div class="section-title">
+                    <div class="section-icon">📷</div>
+                    <div>
+                        <h4>Profile Picture</h4>
+                        <p>Add a profile image for your alumni profile</p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+
+                    <label asp-for="ProfileImage">Profile Image</label>
+
+                    <input asp-for="ProfileImage"
+                           class="form-control"
+                           placeholder="Enter image path or URL" />
+
+                    <small class="form-help">
+                        Example: /images/profile.jpg
+                    </small>
+
+                </div>
+
+            </div>
+
+
+                <!-- NAME -->
+                <div class="edit-form-group">
+
+                    <label asp-for="Name">
+                        Full Name
+                    </label>
+
+                    <input asp-for="Name"
+                           class="edit-form-control"
+                           placeholder="Enter your full name" />
+
+                    <span asp-validation-for="Name"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+
+                <!-- EMAIL -->
+                <div class="edit-form-group">
+
+                    <label asp-for="Email">
+                        Email Address
+                    </label>
+
+                    <input asp-for="Email"
+                           class="edit-form-control"
+                           type="email"
+                           placeholder="Enter your email address" />
+
+                    <span asp-validation-for="Email"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+
+                <!-- STUDENT ID -->
+                <div class="edit-form-group">
+
+                    <label asp-for="StudentId">
+                        Student ID
+                    </label>
+
+                    <input asp-for="StudentId"
+                           class="edit-form-control"
+                           placeholder="Enter your student ID" />
+
+                    <span asp-validation-for="StudentId"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+
+                <!-- DEPARTMENT -->
+                <div class="edit-form-group">
+
+                    <label asp-for="Department">
+                        Department
+                    </label>
+
+                    <input asp-for="Department"
+                           class="edit-form-control"
+                           placeholder="Enter your department" />
+
+                    <span asp-validation-for="Department"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+
+                <!-- SKILLS -->
+                <div class="edit-form-group">
+
+                    <label asp-for="Skills">
+                        Skills
+                    </label>
+
+                    <input asp-for="Skills"
+                           class="edit-form-control"
+                           placeholder="e.g. C#, ASP.NET, SQL, Python" />
+
+                    <span asp-validation-for="Skills"
+                          class="text-danger">
+                    </span>
+
+                    <small class="edit-help-text">
+                        Separate multiple skills with commas.
+                    </small>
+
+                </div>
+
+
+                <!-- BIO -->
+                <div class="edit-form-group">
+
+                    <label asp-for="Bio">
+                        About Me
+                    </label>
+
+                    <textarea asp-for="Bio"
+                              class="edit-form-control edit-textarea"
+                              rows="5"
+                              placeholder="Tell people a little about yourself...">
+                    </textarea>
+
+                    <span asp-validation-for="Bio"
+                          class="text-danger">
+                    </span>
+
+                </div>
+
+           
+
+
+                <!-- BUTTONS -->
+                <div class="edit-profile-actions">
+
+                    <a href="/Profile/Index"
+                       class="cancel-profile-btn">
+                        Cancel
+                    </a>
+
+                    <button type="submit"
+                            class="edit-profile-btn">
+                        ✓ Save Changes
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</div>
+

@@ -1,0 +1,215 @@
+﻿@model IEnumerable<AlumniNetworking.Web.Models.Job>
+
+@{
+    ViewData["Title"] = ".";
+}
+
+<div class="job-page">
+
+    <!-- Page Header -->
+    <div class="job-header">
+
+        <div>
+
+            <h1>Find Your Next Opportunity</h1>
+            <p>
+                Explore job opportunities shared by alumni and grow your career
+                through the AlumniConnect community.
+            </p>
+        </div>
+
+        <a asp-controller="Job"
+           asp-action="PostJob"
+           class="post-job-btn">
+            <span>+</span>
+            Post a Job
+        </a>
+
+    </div>
+
+
+    <!-- Search / Filter Area -->
+    <div class="job-toolbar">
+
+        <div class="job-search">
+            <span class="search-icon">⌕</span>
+
+            <input type="text"
+                   id="jobSearch"
+                   placeholder="  Search jobs, companies, or locations..." />
+        </div>
+
+        <div class="job-count">
+            <strong>@Model.Count()</strong>
+            <span> opportunities</span>
+        </div>
+
+    </div>
+
+
+    @if (!Model.Any())
+    {
+        <!-- Empty State -->
+        <div class="job-empty">
+
+            <div class="empty-icon">
+                💼
+            </div>
+
+            <h3>No job opportunities yet</h3>
+
+            <p>
+                There are currently no jobs available.
+                Be the first to share an opportunity with the community.
+            </p>
+
+            <a asp-controller="Job"
+               asp-action="PostJob"
+               class="post-job-btn">
+                Post a Job
+            </a>
+
+        </div>
+    }
+    else
+    {
+        <!-- Job Cards -->
+        <div class="job-grid" id="jobList">
+
+            @foreach (var job in Model)
+            {
+                <div class="job-card"
+                     data-search="@($"{job.Title} {job.Company} {job.Location}")">
+
+                    <div class="job-card-top">
+
+                        <div class="company-logo">
+                            @if (!string.IsNullOrEmpty(job.Company))
+                            {
+                                @job.Company.Substring(0, 1).ToUpper()
+                            }
+                            else
+                            {
+                                <span>J</span>
+                            }
+                        </div>
+
+                        <div class="job-date">
+                            @job.PostedDate.ToString("dd MMM yyyy")
+                        </div>
+
+                    </div>
+
+
+                    <div class="job-card-content">
+
+                        <h3>@job.Title</h3>
+
+                        <div class="company-name">
+                            @job.Company
+                        </div>
+
+                        <div class="job-location">
+                            <span>📍</span>
+                            @job.Location
+                        </div>
+
+                        <p class="job-description">
+                            @job.Description
+                        </p>
+
+                    </div>
+
+
+                    <div class="job-card-footer">
+
+                        <div class="posted-by">
+                            <span>Posted by</span>
+                            <strong>@job.PostedBy</strong>
+                        </div>
+
+                        <a asp-controller="Job"
+                           asp-action="Details"
+                           asp-route-id="@job.Id"
+                           class="view-job-btn">
+                            View Details
+                            <span>→</span>
+                        </a>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+
+
+        <!-- No Search Result -->
+        <div id="noSearchResult" class="job-empty search-empty" style="display:none;">
+
+            <div class="empty-icon">
+                🔍
+            </div>
+
+            <h3>No matching jobs found</h3>
+
+            <p>
+                Try searching with another job title, company, or location.
+            </p>
+
+        </div>
+    }
+
+</div>
+
+
+@section Scripts {
+
+    <script>
+
+        const searchInput = document.getElementById("jobSearch");
+        const jobCards = document.querySelectorAll(".job-card");
+        const noSearchResult = document.getElementById("noSearchResult");
+
+        if (searchInput) {
+
+            searchInput.addEventListener("input", function() {
+
+                const searchText = this.value.toLowerCase().trim();
+                let visibleJobs = 0;
+
+                jobCards.forEach(function(card) {
+
+                    const searchableText =
+                        card.getAttribute("data-search").toLowerCase();
+
+                    if (searchableText.includes(searchText)) {
+
+                        card.style.display = "";
+
+                        visibleJobs++;
+
+                    }
+                    else {
+
+                        card.style.display = "none";
+
+                    }
+
+                });
+
+                if (noSearchResult) {
+
+                    noSearchResult.style.display =
+                        visibleJobs === 0 && searchText !== ""
+                            ? "block"
+                            : "none";
+
+                }
+
+            });
+
+        }
+
+    </script>
+}

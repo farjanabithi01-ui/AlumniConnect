@@ -1,0 +1,61 @@
+﻿@model IEnumerable<AlumniNetworking.Web.Models.Alumni>
+
+@{
+    ViewData["Title"] = "Find a Mentor";
+}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Find a Mentor</h2>
+
+    <div class="row">
+
+        @foreach (var alumni in Model)
+        {
+            <div class="col-md-4 mb-4">
+
+                <div class="card shadow-sm h-100">
+
+                    <div class="card-body">
+
+                        <h5 class="card-title">
+                            @alumni.Name
+                        </h5>
+
+                        <p class="card-text">
+                            <strong>Department:</strong>
+                            @alumni.Department
+                        </p>
+
+                        <p class="card-text">
+                            <strong>Company:</strong>
+                            @alumni.Company
+                        </p>
+
+                        <p class="card-text">
+                            <strong>Job:</strong>
+                            @alumni.CurrentJob
+                        </p>
+
+                        <p class="card-text">
+                            <strong>Skills:</strong>
+                            @alumni.Skills
+                        </p>
+
+                        <a asp-controller="Mentorship"
+                           asp-action="MentorDetails"
+                           asp-route-email="@alumni.Email"
+                           class="btn btn-primary">
+                            View Profile
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</div>

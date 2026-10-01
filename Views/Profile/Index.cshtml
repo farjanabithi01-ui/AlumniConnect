@@ -1,0 +1,200 @@
+﻿@model AlumniNetworking.Web.Models.Student
+
+@{
+    ViewData["Title"] = "My Profile";
+    ViewData["HideNavbar"] = "true";
+}
+
+<div class="profile-layout">
+
+    <!-- LEFT SIDEBAR -->
+   
+
+    <!-- MAIN PROFILE AREA -->
+    <main class="profile-main">
+
+        <!-- TOP BAR -->
+        <div class="profile-topbar">
+
+            <div>
+                <h1>My Profile</h1>
+                <p>Manage your personal information and profile.</p>
+            </div>
+
+            <div class="top-user">
+                👤 @Model.Name
+            </div>
+
+        </div>
+
+
+        <!-- PROFILE HEADER -->
+        <section class="profile-header-card">
+
+            <div class="profile-picture">
+                👤
+            </div>
+
+            <div class="profile-header-info">
+
+                <span class="profile-badge">
+                    Student
+                </span>
+
+                <h2>@Model.Name</h2>
+
+                
+
+                <div class="profile-actions">
+
+                    <a asp-controller="Profile"
+                       asp-action="Edit"
+                       class="edit-profile-btn">
+                        ✏️ Edit Profile
+                    </a>
+
+                    <a asp-controller="Message"
+                       asp-action="Index"
+                       class="profile-message-btn">
+                        💬 Messages
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- INFORMATION -->
+        <section class="profile-information">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Personal Information</h2>
+                    <p>Basic information about your account.</p>
+                </div>
+            </div>
+
+            <div class="information-grid">
+
+                <!-- Full Name -->
+                <div class="information-item">
+                    <label>Full Name</label>
+                    <p>
+                        <i class="bi bi-person"></i>
+                        @Model.Name
+                    </p>
+                </div>
+
+                <!-- Email -->
+                <div class="information-item">
+                    <label>Email Address</label>
+                    <p>
+                        <i class="bi bi-envelope"></i>
+                        @Model.Email
+                    </p>
+                </div>
+
+                <!-- Student ID -->
+                <div class="information-item">
+                    <label>Student ID</label>
+                    <p>
+                        <i class="bi bi-card-text"></i>
+                        @Model.StudentId
+                    </p>
+                </div>
+
+                <!-- Department -->
+                <div class="information-item">
+                    <label>Department</label>
+                    <p>
+                        <i class="bi bi-mortarboard"></i>
+                        @Model.Department
+                    </p>
+                </div>
+
+                <!-- Account Type -->
+                <div class="information-item">
+                    <label>Account Type</label>
+                    <p>
+                        <i class="bi bi-person-badge"></i>
+                        Student
+                    </p>
+                </div>
+
+                <!-- Profile Status -->
+                <div class="information-item">
+                    <label>Profile Status</label>
+                    <p class="profile-status">
+                        <span class="status-dot"></span>
+                        Active
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT -->
+        <section class="profile-information">
+
+            <div class="section-heading">
+                <div>
+                    <h2>About Me</h2>
+                    <p>A short introduction about yourself.</p>
+                </div>
+            </div>
+
+            <p class="about-text">
+                @if (!string.IsNullOrWhiteSpace(Model.Bio))
+                {
+                    @Model.Bio
+                }
+                else
+                {
+                    <span>
+                        No bio has been added yet. Edit your profile to
+                        tell others about yourself.
+                    </span>
+                }
+            </p>
+
+        </section>
+
+
+        <section class="profile-information">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Skills</h2>
+                    <p>Skills and areas you are interested in.</p>
+                </div>
+            </div>
+
+            @if (!string.IsNullOrWhiteSpace(Model.Skills))
+            {
+                <div class="skills-container">
+
+                    @foreach (var skill in Model.Skills.Split(',', StringSplitOptions.RemoveEmptyEntries))
+                    {
+                        <span class="skill-tag">
+                            @skill.Trim()
+                        </span>
+                    }
+
+                </div>
+            }
+            else
+            {
+                <p class="empty-profile-text">
+                    No skills have been added yet.
+                </p>
+            }
+
+        </section>
+
+    </main>
+
+</div>

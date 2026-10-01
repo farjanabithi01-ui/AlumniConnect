@@ -1,0 +1,72 @@
+﻿@model AlumniNetworking.Web.Models.Alumni
+
+@{
+    ViewData["Title"] = "Request Mentorship";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+
+            <div class="card shadow-sm">
+                <div class="card-body p-4">
+
+                    <h2 class="mb-3">Request Mentorship</h2>
+
+                    <p class="text-muted">
+                        You are requesting mentorship from:
+                    </p>
+
+                    <h4>@Model.Name</h4>
+
+                    <p>
+                        <strong>Department:</strong> @Model.Department
+                    </p>
+
+                    <p>
+                        <strong>Current Job:</strong>
+                        @(string.IsNullOrEmpty(Model.CurrentJob)
+                            ? "Not specified"
+                            : Model.CurrentJob)
+                    </p>
+
+                    <hr />
+
+                    <form asp-controller="Mentorship"
+                          asp-action="RequestMentorship"
+                          method="post">
+
+                        <input type="hidden"
+                               name="alumniEmail"
+                               value="@Model.Email" />
+
+                        <div class="mb-3">
+                            <label for="message" class="form-label">
+                                Message
+                            </label>
+
+                            <textarea name="message"
+                                      id="message"
+                                      class="form-control"
+                                      rows="5"
+                                      placeholder="Write a message to the alumni..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            Send Mentorship Request
+                        </button>
+
+                        <a asp-controller="Mentorship"
+                           asp-action="Index"
+                           class="btn btn-secondary ms-2">
+                            Back
+                        </a>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>

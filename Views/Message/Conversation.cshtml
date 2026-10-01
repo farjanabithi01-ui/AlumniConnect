@@ -1,0 +1,227 @@
+﻿@model AlumniNetworking.Web.ViewModels.ChatViewModel
+
+@{
+    ViewData["Title"] = "Conversation";
+}
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8 col-lg-7">
+
+            <div class="card border-0 shadow-sm">
+
+                <!-- ============================= -->
+                <!-- CHAT HEADER -->
+                <!-- ============================= -->
+
+                <div class="card-header bg-white border-bottom p-3">
+
+                    <div class="d-flex align-items-center">
+
+                        <!-- Profile Image -->
+                        @if (!string.IsNullOrEmpty(Model.OtherUserProfileImage))
+                        {
+                            <img src="@Model.OtherUserProfileImage"
+                                 class="rounded-circle me-3"
+                                 style="width:50px;
+                            height:50px;
+                            object-fit:cover;" />
+                        }
+                        else
+                        {
+                            <div class="rounded-circle bg-light
+                                d-flex
+                                align-items-center
+                                justify-content-center
+                                me-3"
+                                 style="width:50px;
+                                height:50px;
+                                font-size:25px;">
+
+                                👤
+
+                            </div>
+                        }
+
+
+                        <!-- User Information -->
+
+                        <div>
+
+                            <h5 class="fw-bold mb-0">
+                                @Model.OtherUserName
+                            </h5>
+
+                            <small class="text-muted">
+                                @Model.OtherUserType
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ============================= -->
+                <!-- MESSAGES -->
+                <!-- ============================= -->
+
+                <div class="card-body"
+                     style="height:500px;
+                    overflow-y:auto;
+                    background:#f8f9fa;">
+
+                    @if (Model.Messages == null ||
+                         Model.Messages.Count == 0)
+                    {
+                        <div class="text-center text-muted mt-5">
+
+                            <div style="font-size:50px;">
+                                💬
+                            </div>
+
+                            <p class="mt-3">
+                                No messages yet.
+                            </p>
+
+                            <p>
+                                Start the conversation!
+                            </p>
+
+                        </div>
+                    }
+                    else
+                    {
+                        @foreach (var message in Model.Messages)
+                        {
+                            @if (message.SenderEmail ==
+                                 Model.CurrentUserEmail)
+                            {
+                                <!-- ============================= -->
+                                <!-- MY MESSAGE -->
+                                <!-- ============================= -->
+
+                                <div class="d-flex
+                                    justify-content-end
+                                    mb-3">
+
+                                    <div class="p-3 rounded-3
+                                        bg-primary
+                                        text-white"
+                                         style="max-width:75%;">
+
+                                        <div>
+                                            @message.Content
+                                        </div>
+
+                                        <div class="text-end mt-1">
+
+                                            <small style="opacity:.75;">
+                                                @message.SentDate
+                                                .ToString("hh:mm tt")
+                                            </small>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                            }
+                            else
+                            {
+                                <!-- ============================= -->
+                                <!-- THEIR MESSAGE -->
+                                <!-- ============================= -->
+
+                                <div class="d-flex
+                                    justify-content-start
+                                    mb-3">
+
+                                    <div class="p-3 rounded-3
+                                        bg-white
+                                        border"
+                                         style="max-width:75%;">
+
+                                        <div>
+                                            @message.Content
+                                        </div>
+
+                                        <div class="mt-1">
+
+                                            <small class="text-muted">
+                                                @message.SentDate
+                                                .ToString("hh:mm tt")
+                                            </small>
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                            }
+                        }
+                    }
+
+                </div>
+
+
+                <!-- ============================= -->
+                <!-- SEND MESSAGE -->
+                <!-- ============================= -->
+
+                <div class="card-footer bg-white border-top p-3">
+<form asp-controller="Message"
+      asp-action="Reply"
+      method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <input type="hidden"
+                               name="ReceiverEmail"
+                               value="@Model.OtherUserEmail" />
+
+                        <div class="input-group">
+
+                            <input type="text"
+                                   name="Content"
+                                   class="form-control"
+                                   placeholder="Write a message..."
+                                   autocomplete="off"
+                                   required />
+
+                            <button type="submit"
+                                    class="btn btn-primary">
+                                ➤ Send
+                            </button>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+
+            <!-- Back -->
+
+            <div class="mt-3">
+
+                <a asp-controller="Message"
+                   asp-action="Index"
+                   class="btn btn-sm btn-outline-secondary">
+
+                    ← Back to Messages
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

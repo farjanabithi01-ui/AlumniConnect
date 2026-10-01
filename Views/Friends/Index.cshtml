@@ -1,0 +1,203 @@
+﻿
+@model List<AlumniNetworking.Web.ViewModels.FriendViewModel>
+
+@{
+    ViewData["Title"] = "My Friends";
+}
+
+<div class="friends-page">
+
+    <!-- Page Header -->
+    <div class="friends-header">
+
+        <div>
+            <h2>
+                <span class="header-icon">👥</span>
+                My Friends
+            </h2>
+
+            <p>
+                People you are connected with
+            </p>
+        </div>
+
+        <a asp-controller="Friends"
+           asp-action="Requests"
+           class="friend-request-btn">
+
+            <span>📩</span>
+            Friend Requests
+
+        </a>
+
+    </div>
+
+
+    @if (Model == null || Model.Count == 0)
+    {
+        <!-- Empty State -->
+        <div class="friends-empty">
+
+            <div class="empty-icon">
+                👥
+            </div>
+
+            <h3>No friends yet</h3>
+
+            <p>
+                Start connecting with students and alumni
+                to grow your network.
+            </p>
+
+        </div>
+    }
+    else
+    {
+        <!-- Friends Grid -->
+        <div class="friends-grid">
+
+            @foreach (var friend in Model)
+            {
+                <div class="friend-card">
+
+                    <div class="friend-card-body">
+
+                        <!-- Profile Image -->
+                        <div class="friend-image-wrapper">
+
+                            @if (!string.IsNullOrEmpty(friend.ProfileImage))
+                            {
+                                <img src="@friend.ProfileImage"
+                                     alt="@friend.Name"
+                                     class="friend-image" />
+                            }
+                            else
+                            {
+                                <div class="friend-default-image">
+                                    👤
+                                </div>
+                            }
+
+                        </div>
+
+
+                        <!-- Name -->
+                        <h4 class="friend-name">
+                            @friend.Name
+                        </h4>
+
+
+                        <!-- User Type -->
+                        @if (friend.UserType == "Student")
+                        {
+                            <span class="friend-badge student-badge">
+                                Student
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="friend-badge alumni-badge">
+                                Alumni
+                            </span>
+                        }
+
+
+                        <!-- Department -->
+                        @if (!string.IsNullOrEmpty(friend.Department))
+                        {
+                            <p class="friend-info">
+                                <span>Department</span>
+                                @friend.Department
+                            </p>
+                        }
+
+
+                        <!-- Student Information -->
+                        @if (friend.UserType == "Student")
+                        {
+                            @if (!string.IsNullOrEmpty(friend.StudentId))
+                            {
+                                <p class="friend-secondary-info">
+                                    Student ID:
+                                    <strong>@friend.StudentId</strong>
+                                </p>
+                            }
+                        }
+
+
+                        <!-- Alumni Information -->
+                        @if (friend.UserType == "Alumni")
+                        {
+                            @if (!string.IsNullOrEmpty(friend.GraduationYear))
+                            {
+                                <p class="friend-secondary-info">
+                                    Graduated Year:
+                                    <strong>@friend.GraduationYear</strong>
+                                </p>
+                            }
+
+                            @if (!string.IsNullOrEmpty(friend.CurrentJob))
+                            {
+                                <p class="friend-info">
+                                    <span>Current Job: </span>
+                                    @friend.CurrentJob
+                                </p>
+                            }
+
+                            @if (!string.IsNullOrEmpty(friend.Company))
+                            {
+                                <p class="friend-secondary-info">
+                                    <span>Company: </span>
+                                    @friend.Company
+                                </p>
+                            }
+                        }
+
+
+
+                        <!-- Buttons -->
+                        <div class="friend-actions">
+
+                            <a asp-controller="Friends"
+                               asp-action="ViewProfile"
+                               asp-route-email="@friend.Email"
+                               asp-route-type="@friend.UserType"
+                               class="view-profile-btn">
+
+                                View Profile
+
+                            </a>
+
+
+                            <form asp-controller="Friends"
+                                  asp-action="Remove"
+                                  method="post">
+
+                                @Html.AntiForgeryToken()
+
+                                <input type="hidden"
+                                       name="id"
+                                       value="@friend.FriendshipId" />
+
+                                <button type="submit"
+                                        class="remove-friend-btn"
+                                        onclick="return confirm('Are you sure you want to remove this friend?');">
+
+                                    Remove
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+
+</div>
+```

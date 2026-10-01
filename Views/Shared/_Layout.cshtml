@@ -1,0 +1,290 @@
+﻿<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    
+    <title>@ViewData["Title"] - AlumniConnect</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/AlumniNetworking.Web.styles.css" asp-append-version="true" />
+    
+
+</head>
+
+<body class="app-background">
+
+    
+    <!-- Global Background Overlay -->
+    <div class="background-overlay"></div>
+
+    @{
+        var userType = Context.Session.GetString("UserType");
+        var userEmail = Context.Session.GetString("UserEmail");
+        var studentEmail = Context.Session.GetString("StudentEmail");
+
+        bool isLoggedIn = !string.IsNullOrEmpty(userType)
+                          || !string.IsNullOrEmpty(userEmail)
+                          || !string.IsNullOrEmpty(studentEmail);
+    }
+
+    @if (isLoggedIn)
+    {
+        <!-- COLLAPSIBLE SIDEBAR -->
+        <aside class="app-sidebar" id="appSidebar">
+
+            <!-- Logo -->
+            <div class="app-sidebar-logo">
+
+                <div class="app-logo-icon">
+                    🎓
+                </div>
+
+                <div class="app-logo-text">
+                    <span class="logo-main">Alumni</span><span class="logo-highlight">Connect</span>
+                    <small>Career & Networking</small>
+                </div>
+
+                <!-- Toggle -->
+                <button type="button"
+                        class="sidebar-toggle"
+                        id="sidebarToggle"
+                        aria-label="Toggle sidebar">
+                    ☰
+                </button>
+
+            </div>
+
+
+            <!-- Navigation -->
+            <nav class="app-sidebar-nav">
+
+                <a asp-controller="Dashboard"
+                   asp-action="Index">
+                    <i class="bi bi-house"></i>
+                    <span>Home</span>
+                </a>
+
+
+                <a asp-controller="Friends"
+                   asp-action="FindPeople">
+                    <i class="bi bi-people"></i>
+                    <span>People</span>
+                </a>
+
+
+                <a asp-controller="Mentorship"
+                   asp-action="Index">
+                    <i class="bi bi-person-check"></i>
+                    <span>Mentorship</span>
+                </a>
+
+
+                <a asp-controller="Job"
+                   asp-action="Index">
+                    <i class="bi bi-briefcase"></i>
+                    <span>Jobs</span>
+                </a>
+
+
+                <a asp-controller="Event"
+                   asp-action="Index">
+                    <i class="bi bi-calendar-event"></i>
+                    <span>Events</span>
+                </a>
+
+
+                <a asp-controller="Message"
+                   asp-action="Index">
+                    <i class="bi bi-chat-dots"></i>
+                    <span>Messages</span>
+                </a>
+
+
+                <a href="#">
+                    <i class="bi bi-gear"></i>
+                    <span>Settings</span>
+                </a>
+
+            </nav>
+
+
+            <!-- Bottom -->
+            <div class="app-sidebar-bottom">
+
+                @if (userType == "Student")
+                {
+                    <a asp-controller="Profile"
+                       asp-action="Index">
+                        <i class="bi bi-person-circle"></i>
+                        <span>My Profile</span>
+                    </a>
+                }
+                else if (userType == "Alumni")
+                {
+                    <a asp-controller="AlumniProfile"
+                       asp-action="Index">
+                        <i class="bi bi-person-circle"></i>
+                        <span>My Profile</span>
+                    </a>
+                }
+
+                <a asp-controller="Account"
+                   asp-action="Logout"
+                   class="logout-link">
+                    <i class="bi bi-box-arrow-right"></i>
+                    <span>Logout</span>
+                </a>
+
+            </div>
+
+        </aside>
+    }
+    else
+    {
+        <!-- EXISTING PUBLIC NAVBAR -->
+        <header>
+            <nav class="navbar navbar-expand-lg custom-navbar">
+
+                <div class="container">
+
+                    <a class="navbar-brand alumni-logo"
+                       asp-controller="Home"
+                       asp-action="Index">
+
+                        <span class="logo-icon">🎓</span>
+                        AlumniConnect
+
+                    </a>
+
+                    <button class="navbar-toggler"
+                            type="button"
+                            data-bs-toggle="collapse"
+                            data-bs-target="#navbarMenu">
+
+                        <span class="navbar-toggler-icon"></span>
+
+                    </button>
+
+
+                    <div class="collapse navbar-collapse" id="navbarMenu">
+
+                        <ul class="navbar-nav mx-auto main-nav">
+
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-controller="Home"
+                                   asp-action="Index">
+                                    Home
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-controller="Mentorship"
+                                   asp-action="Index">
+                                    Mentorship
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-controller="Job"
+                                   asp-action="Index">
+                                    Jobs
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link"
+                                   asp-controller="Event"
+                                   asp-action="Index">
+                                    Events
+                                </a>
+                            </li>
+
+                        </ul>
+
+
+                        <div class="navbar-actions">
+
+                            <a class="nav-link login-link"
+                               asp-controller="Account"
+                               asp-action="Login">
+                                Login
+                            </a>
+
+                            <a class="register-button"
+                               asp-controller="Account"
+                               asp-action="Register">
+                                Register
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </nav>
+        </header>
+    }
+
+
+    <!-- Main Content -->
+    <div class="app-content">
+        <main role="main">
+            @RenderBody()
+        </main>
+    </div>
+
+
+    <!-- Footer -->
+    <footer class="custom-footer">
+        <div class="container text-center">
+            <span>
+               
+            </span>
+
+            <span class="footer-separator">|</span>
+
+            <a asp-area=""
+               asp-controller="Home"
+               asp-action="Privacy">
+                Privacy
+            </a>
+        </div>
+    </footer>
+
+
+    <!-- Scripts -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+
+    <script>
+            const sidebar = document.getElementById("appSidebar");
+            const toggleButton = document.getElementById("sidebarToggle");
+            const appContent = document.querySelector(".app-content");
+
+            if (sidebar && toggleButton && appContent) {
+
+                toggleButton.addEventListener("click", function() {
+
+                    sidebar.classList.toggle("collapsed");
+                    appContent.classList.toggle("sidebar-collapsed");
+
+                });
+
+            }
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+    
+
+</body>
+</html>

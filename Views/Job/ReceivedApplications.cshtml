@@ -1,0 +1,110 @@
+﻿@model IEnumerable<dynamic>
+
+@{
+    ViewData["Title"] = "Received Applications";
+}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Received Applications</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            No applications have been received yet.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+
+                <thead>
+                    <tr>
+                        <th>Job</th>
+                        <th>Student Email</th>
+                        <th>Cover Letter</th>
+                        <th>Status</th>
+                        <th>Applied Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                @item.Job.Title
+                            </td>
+
+                            <td>
+                                @item.Application.StudentEmail
+                            </td>
+
+                            <td>
+                                @item.Application.CoverLetter
+                            </td>
+
+                            <td>
+                                @item.Application.Status
+
+                                @if (item.Application.Status == "Pending")
+                                {
+                                    <div class="mt-2">
+
+                                        <form asp-controller="Job"
+                                              asp-action="UpdateApplicationStatus"
+                                              method="post"
+                                              style="display:inline;">
+
+                                            <input type="hidden"
+                                                   name="id"
+                                                   value="@item.Application.Id" />
+
+                                            <input type="hidden"
+                                                   name="status"
+                                                   value="Accepted" />
+
+                                            <button type="submit"
+                                                    class="btn btn-success btn-sm">
+                                                Accept
+                                            </button>
+
+                                        </form>
+
+                                        <form asp-controller="Job"
+                                              asp-action="UpdateApplicationStatus"
+                                              method="post"
+                                              style="display:inline;">
+
+                                            <input type="hidden"
+                                                   name="id"
+                                                   value="@item.Application.Id" />
+
+                                            <input type="hidden"
+                                                   name="status"
+                                                   value="Rejected" />
+
+                                            <button type="submit"
+                                                    class="btn btn-danger btn-sm">
+                                                Reject
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+                                }
+                            </td>
+
+                            <td>
+                                @item.Application.AppliedDate.ToString("dd MMM yyyy")
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+    }
+
+</div>

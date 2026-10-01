@@ -1,0 +1,170 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="hero-section">
+    <div class="hero-content">
+        <h1>Connect. Grow. Build Your Future.</h1>
+        <p>
+            Connect with alumni, find mentors,
+            discover opportunities, and grow your career.
+        </p>
+
+        <a href="#" class="btn btn-primary">Get Started</a>
+    </div>
+
+    <div class="hero-image">
+        <img src="~/image/IUBAT.jpg" alt="Alumni Networking">
+    </div>
+</div>
+
+
+
+
+
+<!--Numbers of students, Alumni, jobs, Events-->
+
+<section class="stats-section">
+    <div class="container">
+
+        <div class="stats-header text-center">
+            <!-- <span class="stats-label">OUR COMMUNITY</span> -->
+            <h2>Growing Together</h2>
+            <p>
+                A growing community connecting students, alumni,
+                opportunities, and experiences.
+            </p>
+        </div>
+
+        <div class="stats-grid">
+
+            <!-- Students -->
+            <div class="stat-card">
+                <div class="stat-icon">
+                    🎓
+                </div>
+
+                <div class="stat-info">
+                    <h2>@ViewBag.StudentCount</h2>
+                    <p>Students</p>
+                </div>
+            </div>
+
+
+            <!-- Alumni -->
+            <div class="stat-card">
+                <div class="stat-icon">
+                    👨‍🎓
+                </div>
+
+                <div class="stat-info">
+                    <h2>@ViewBag.AlumniCount</h2>
+                    <p>Alumni Members</p>
+                </div>
+            </div>
+
+
+            <!-- Jobs -->
+            <div class="stat-card">
+                <div class="stat-icon">
+                    💼
+                </div>
+
+                <div class="stat-info">
+                    <h2>@ViewBag.JobCount</h2>
+                    <p>Jobs Posted</p>
+                </div>
+            </div>
+
+
+            <!-- Events -->
+            <div class="stat-card">
+                <div class="stat-icon">
+                    📅
+                </div>
+
+                <div class="stat-info">
+                    <h2>@ViewBag.EventCount</h2>
+                    <p>Events</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+
+
+
+
+<section class="features-section">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <h2>Everything You Need to Grow</h2>
+            <p>Connect with alumni and discover new opportunities.</p>
+        </div>
+
+        <div class="row">
+
+            <!-- Networking -->
+            <div class="col-md-4 mb-4">
+                <div class="feature-card">
+                    <h3>🤝 Networking Hub</h3>
+
+                    <p>
+                        Find peers, mentors, and connect with
+                        members of your alumni community.
+                    </p>
+
+                    <a asp-controller="Mentorship"
+                       asp-action="Index"
+                       class="btn btn-primary fw-bold">
+                        Learn More
+                    </a>
+                </div>
+            </div>
+
+
+            <!-- Jobs -->
+            <div class="col-md-4 mb-4">
+                <div class="feature-card">
+                    <h3>💼 Jobs</h3>
+
+                    <p>
+                        Discover job and internship opportunities
+                        shared by alumni.
+                    </p>
+
+                    <a asp-controller="Job"
+                       asp-action="Index"
+                       class="btn btn-primary fw-bold">
+                        Learn More
+                    </a>
+                </div>
+            </div>
+
+
+            <!-- Events -->
+            <div class="col-md-4 mb-4">
+                <div class="feature-card">
+                    <h3>📅 Events</h3>
+
+                    <p>
+                        Stay updated with alumni events,
+                        workshops, and networking programs.
+                    </p>
+
+                    <a asp-controller="Event"
+                       asp-action="Index"
+                       class="btn btn-primary fw-bold">
+                        Learn More
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>

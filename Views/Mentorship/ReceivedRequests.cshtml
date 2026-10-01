@@ -1,0 +1,145 @@
+﻿<!--ReceivedRequests.cshtml displays those requests on the alumni's screen.-->
+
+@model IEnumerable<AlumniNetworking.Web.Models.MentorshipRequest>
+
+@{
+    ViewData["Title"] = "Mentorship Requests";
+}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Mentorship Requests</h2>
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-info">
+            @TempData["Message"]
+        </div>
+    }
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            You don't have any mentorship requests yet.
+        </div>
+    }
+    else
+    {
+        <div class="row">
+
+            @foreach (var request in Model)
+            {
+                <div class="col-md-6 mb-4">
+
+                    <div class="card shadow-sm">
+
+                        <div class="card-body">
+
+                            <h5 class="card-title">
+                                Mentorship Request
+                            </h5>
+
+                            @if (request.Status == "Pending")
+                            {
+                                <div class="mt-3 d-flex gap-2">
+
+                                    <form asp-controller="Mentorship"
+                                          asp-action="AcceptRequest"
+                                          method="post">
+
+                                        <input type="hidden"
+                                               name="id"
+                                               value="@request.Id" />
+
+                                        <button type="submit"
+                                                class="btn btn-success">
+                                            Accept
+                                        </button>
+
+                                    </form>
+
+
+                                    <form asp-controller="Mentorship"
+                                          asp-action="RejectRequest"
+                                          method="post"
+                                          onsubmit="return confirm('Are you sure you want to reject this request?');">
+
+                                        <input type="hidden"
+                                               name="id"
+                                               value="@request.Id" />
+
+                                        <button type="submit"
+                                                class="btn btn-danger">
+                                            Reject
+                                        </button>
+
+                                    </form>
+
+                                </div>
+                            }
+
+                            <p>
+                                <strong>Student:</strong>
+                                @request.StudentEmail
+                            </p>
+
+                            <p>
+                                <strong>Message:</strong>
+                                @(string.IsNullOrEmpty(request.Message)
+                                    ? "No message"
+                                    : request.Message)
+                            </p>
+
+                            <p>
+                                <strong>Status:</strong>
+
+                                @if (request.Status == "Pending")
+                                {
+                                    <span class="badge bg-warning text-dark">
+                                        Pending
+                                    </span>
+                                }
+                                else if (request.Status == "Accepted")
+                                {
+                                    <span class="badge bg-success">
+                                        Accepted
+                                    </span>
+                                }
+                                else if (request.Status == "Rejected")
+                                {
+                                    <span class="badge bg-danger">
+                                        Rejected
+                                    </span>
+                                }
+                                else if (request.Status == "Cancelled")
+                                {
+                                    <span class="badge bg-secondary">
+                                        Cancelled
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">
+                                        @request.Status
+                                    </span>
+                                }
+                            </p>
+
+                            <p class="text-muted">
+                                <small>
+                                    Requested on:
+                                    @request.RequestDate.ToString("dd MMM yyyy")
+                                </small>
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+
+</div>

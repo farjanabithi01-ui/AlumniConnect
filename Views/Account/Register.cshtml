@@ -1,0 +1,197 @@
+﻿
+@model AlumniNetworking.Web.Models.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="register-page">
+
+    <div class="register-container">
+
+        <!-- Left: Registration Form -->
+        <div class="register-form-section">
+
+            <div class="register-header">
+                <div class="register-logo">🎓</div>
+
+                <h1>Create Your Account</h1>
+
+                <p>
+                    Join AlumniConnect and become part of our growing community.
+                </p>
+            </div>
+
+            <form asp-action="Register" method="post">
+
+                <div asp-validation-summary="ModelOnly"
+                     class="text-danger mb-3">
+                </div>
+
+                <div class="register-form-grid">
+
+                    <!-- Name -->
+                    <div class="register-field">
+                        <label asp-for="Name" class="form-label"></label>
+                        <input asp-for="Name"
+                               class="form-control"
+                               placeholder="Enter your full name" />
+                        <span asp-validation-for="Name"
+                              class="text-danger"></span>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="register-field">
+                        <label asp-for="Email" class="form-label"></label>
+                        <input asp-for="Email"
+                               class="form-control"
+                               placeholder="Enter your email" />
+                        <span asp-validation-for="Email"
+                              class="text-danger"></span>
+                    </div>
+
+                    <!-- Account Type -->
+                    <div class="register-field">
+                        <label asp-for="AccountType" class="form-label">
+                            Register As
+                        </label>
+
+                        <select asp-for="AccountType"
+                                class="form-select">
+                            <option value="">Select Account Type</option>
+                            <option value="Student">Student</option>
+                            <option value="Alumni">Alumni</option>
+                        </select>
+
+                        <span asp-validation-for="AccountType"
+                              class="text-danger"></span>
+                    </div>
+
+                    <!-- ID -->
+                    <div class="register-field">
+                        <label asp-for="IdNumber" class="form-label">
+                            Student / Alumni ID
+                        </label>
+
+                        <input asp-for="IdNumber"
+                               class="form-control"
+                               placeholder="Enter your ID" />
+
+                        <span asp-validation-for="IdNumber"
+                              class="text-danger"></span>
+                    </div>
+
+                    <!-- Department -->
+                    <div class="register-field register-full-width">
+                        <label asp-for="Department" class="form-label">
+                        </label>
+
+                        <input asp-for="Department"
+                               class="form-control"
+                               placeholder="Enter your department" />
+
+                        <span asp-validation-for="Department"
+                              class="text-danger"></span>
+                    </div>
+
+                    <!-- Password -->
+                    <div class="register-field">
+                        <label asp-for="Password" class="form-label">
+                        </label>
+
+                        <input asp-for="Password"
+                               type="password"
+                               class="form-control"
+                               placeholder="Enter password" />
+
+                        <span asp-validation-for="Password"
+                              class="text-danger"></span>
+                    </div>
+
+                    <!-- Confirm Password -->
+                    <div class="register-field">
+                        <label asp-for="ConfirmPassword" class="form-label">
+                            Confirm Password
+                        </label>
+
+                        <input asp-for="ConfirmPassword"
+                               type="password"
+                               class="form-control"
+                               placeholder="Confirm password" />
+
+                        <span asp-validation-for="ConfirmPassword"
+                              class="text-danger"></span>
+                    </div>
+
+                </div>
+
+                <button type="submit" class="register-button">
+                    Create Account
+                </button>
+
+            </form>
+
+            <div class="register-login">
+                Already have an account?
+                <a asp-controller="Account"
+                   asp-action="Login">
+                    Login
+                </a>
+            </div>
+
+        </div>
+
+
+        <!-- Right: Information Panel -->
+        <div class="register-info-section">
+
+            <div class="register-info-content">
+
+                <div class="info-icon">
+                    🌐
+                </div>
+
+                <h2>Connect With Your Community</h2>
+
+                <p>
+                    Build meaningful connections with students and alumni,
+                    discover career opportunities, find mentors, and stay
+                    connected with your university community.
+                </p>
+
+                <div class="register-benefits">
+
+                    <div class="benefit-item">
+                        <span>✓</span>
+                        <p>Connect with alumni</p>
+                    </div>
+
+                    <div class="benefit-item">
+                        <span>✓</span>
+                        <p>Find career opportunities</p>
+                    </div>
+
+                    <div class="benefit-item">
+                        <span>✓</span>
+                        <p>Connect with mentors</p>
+                    </div>
+
+                    <div class="benefit-item">
+                        <span>✓</span>
+                        <p>Discover upcoming events</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+

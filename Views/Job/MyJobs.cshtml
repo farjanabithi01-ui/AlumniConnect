@@ -1,0 +1,62 @@
+﻿@model IEnumerable<AlumniNetworking.Web.Models.Job>
+
+@{
+    ViewData["Title"] = "My Jobs";
+}
+
+<div class="container mt-4">
+
+    <h2>My Jobs</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            You haven't posted any jobs yet.
+        </div>
+    }
+    else
+    {
+        <div class="row">
+
+            @foreach (var job in Model)
+            {
+                <div class="col-md-6 mb-4">
+
+                    <div class="card p-3">
+
+                        <h4>@job.Title</h4>
+
+                        <p>
+                            <strong>Company:</strong>
+                            @job.Company
+                        </p>
+
+                        <p>
+                            <strong>Location:</strong>
+                            @job.Location
+                        </p>
+
+                        <p>
+                            @job.Description
+                        </p>
+
+                        <p>
+                            <strong>Posted:</strong>
+                            @job.PostedDate.ToString("dd MMM yyyy")
+                        </p>
+
+                        <a asp-controller="Job"
+                           asp-action="ReceivedApplications"
+                           class="btn btn-primary">
+                            View Applications
+                        </a>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+
+</div>

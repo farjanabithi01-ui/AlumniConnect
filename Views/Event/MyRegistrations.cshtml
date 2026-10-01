@@ -1,0 +1,95 @@
+﻿@model IEnumerable<AlumniNetworking.Web.Models.EventRegistrationViewModel>
+
+@{
+    ViewData["Title"] = "My Registered Events";
+}
+
+<div class="container mt-4">
+
+    @if (TempData["Message"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Message"]
+        </div>
+    }
+
+    <h2 class="mb-4">My Registered Events</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            You haven't registered for any events yet.
+        </div>
+    }
+    else
+    {
+        <div class="row">
+
+            @foreach (var item in Model)
+            {
+                <div class="col-md-6 col-lg-4 mb-4">
+
+                    <div class="card h-100 shadow-sm">
+
+                        <div class="card-body">
+
+                            <h4 class="card-title">
+                                @item.Title
+                            </h4>
+
+                            <p>
+                                📅
+                                @item.EventDate.ToString("dd MMMM yyyy, hh:mm tt")
+                            </p>
+
+                            <p>
+                                📍 @item.Location
+                            </p>
+
+                            <p>
+                                <strong>Organized By:</strong>
+                                @item.OrganizedBy
+                            </p>
+
+                            <hr />
+
+                            <p>
+                                <strong>Registered On:</strong><br />
+                                @item.RegistrationDate.ToString("dd MMMM yyyy")
+                            </p>
+
+                            <a asp-controller="Event"
+                               asp-action="Details"
+                               asp-route-id="@item.EventId"
+                               class="btn btn-outline-primary">
+                                View Event
+                            </a>
+
+                            <form asp-controller="Event"
+                                  asp-action="CancelRegistration"
+                                  method="post"
+                                  style="display:inline;"
+                                  onsubmit="return confirm('Are you sure you want to cancel this registration?');">
+
+                                <input type="hidden"
+                                       name="registrationId"
+                                       value="@item.RegistrationId" />
+
+                                <button type="submit"
+                                        class="btn btn-danger">
+                                    Cancel Registration
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+
+</div>

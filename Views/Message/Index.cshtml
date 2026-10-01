@@ -1,0 +1,161 @@
+﻿@model List<AlumniNetworking.Web.ViewModels.ConversationViewModel>
+
+@{
+    ViewData["Title"] = "Messages";
+}
+
+<div class="container mt-4">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8 col-lg-7">
+
+            <div class="card border-0 shadow-sm">
+
+                <div class="card-body p-0">
+
+                    <!-- Header -->
+
+                    <div class="p-4 border-bottom">
+
+                        <h3 class="fw-bold mb-1">
+                            💬 Messages
+                        </h3>
+
+                        <p class="text-muted mb-0">
+                            Your conversations
+                        </p>
+
+                    </div>
+
+
+                    @if (Model == null || Model.Count == 0)
+                    {
+                        <div class="text-center py-5">
+
+                            <div style="font-size:60px;">
+                                💬
+                            </div>
+
+                            <h5 class="mt-3">
+                                No conversations yet
+                            </h5>
+
+                            <p class="text-muted">
+                                Start a conversation with your friends.
+                            </p>
+
+                            <a asp-controller="Friends"
+                               asp-action="FindPeople"
+                               class="btn btn-primary">
+
+                                🔎 Find People
+
+                            </a>
+
+                        </div>
+                    }
+                    else
+                    {
+                        @foreach (var conversation in Model)
+                        {
+                            <a asp-controller="Message"
+                               asp-action="Conversation"
+                               asp-route-email="@conversation.Email"
+                               class="text-decoration-none text-dark">
+
+                                <div class="p-3 border-bottom
+                                    d-flex align-items-center">
+
+                                    <!-- Profile Image -->
+                                    @if (!string.IsNullOrEmpty(
+                                                                            conversation.ProfileImage))
+                                    {
+                                        <img src="@conversation.ProfileImage"
+                                             class="rounded-circle me-3"
+                                             style="width:55px;
+                                        height:55px;
+                                        object-fit:cover;" />
+                                    }
+                                    else
+                                    {
+                                        <div class="rounded-circle
+                                            bg-light
+                                            d-flex
+                                            align-items-center
+                                            justify-content-center
+                                            me-3"
+                                             style="width:55px;
+                                            height:55px;
+                                            font-size:25px;">
+
+                                            👤
+
+                                        </div>
+                                    }
+
+
+                                    <!-- Conversation Info -->
+
+                                    <div class="flex-grow-1">
+
+                                        <div class="d-flex
+                                            justify-content-between">
+
+                                            <h6 class="fw-bold mb-1">
+
+                                                @conversation.Name
+
+                                            </h6>
+
+                                            <small class="text-muted">
+
+                                                @conversation.LastMessageDate
+                                                .ToString("dd MMM, hh:mm tt")
+
+                                            </small>
+
+                                        </div>
+
+
+                                        <div class="d-flex
+                                            justify-content-between">
+
+                                            <p class="text-muted mb-0
+                                                text-truncate"
+                                               style="max-width:400px;">
+
+                                                @conversation.LastMessage
+
+                                            </p>
+
+
+                                            @if (conversation.UnreadCount > 0)
+                                            {
+                                                <span class="badge bg-primary
+                                                    rounded-pill">
+
+                                                    @conversation.UnreadCount
+
+                                                </span>
+                                            }
+
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+                            </a>
+                        }
+                    }
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

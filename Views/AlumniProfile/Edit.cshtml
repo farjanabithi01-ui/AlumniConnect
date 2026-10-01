@@ -1,0 +1,218 @@
+﻿
+@model AlumniNetworking.Web.Models.Alumni
+
+@{
+    ViewData["Title"] = "Edit Profile";
+}
+
+<div class="edit-profile-page">
+
+    <div class="edit-profile-container">
+
+        <!-- Page Header -->
+        <div class="edit-profile-header">
+            <div>
+                <h2>Edit Profile</h2>
+                <p>Update your personal and professional information.</p>
+            </div>
+
+            <a asp-controller="AlumniProfile"
+               asp-action="Index"
+               class="back-profile-btn">
+                ← Back to Profile
+            </a>
+        </div>
+
+        <form asp-action="Edit" method="post">
+
+            <input type="hidden" asp-for="Id" />
+
+            <!-- BASIC INFORMATION -->
+            <div class="edit-card">
+
+                <div class="section-title">
+                    <div class="section-icon">👤</div>
+                    <div>
+                        <h4>Basic Information</h4>
+                        <p>Your personal and academic information</p>
+                    </div>
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label asp-for="Name">Full Name</label>
+                        <input asp-for="Name"
+                               class="form-control"
+                               placeholder="Enter your full name" />
+                        <span asp-validation-for="Name"
+                              class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Email">Email Address</label>
+                        <input asp-for="Email"
+                               class="form-control"
+                               placeholder="Enter your email"
+                               type="email" />
+                        <span asp-validation-for="Email"
+                              class="text-danger"></span>
+                    </div>
+
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label asp-for="AlumniId">Alumni ID</label>
+                        <input asp-for="AlumniId"
+                               class="form-control"
+                               placeholder="Enter alumni ID" />
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Department">Department</label>
+                        <input asp-for="Department"
+                               class="form-control"
+                               placeholder="e.g. Computer Science & Engineering" />
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label asp-for="GraduationYear">Graduation Year</label>
+                    <input asp-for="GraduationYear"
+                           class="form-control"
+                           placeholder="e.g. 2024" />
+                </div>
+
+            </div>
+
+
+            <!-- CAREER INFORMATION -->
+            <div class="edit-card">
+
+                <div class="section-title">
+                    <div class="section-icon">💼</div>
+                    <div>
+                        <h4>Career Information</h4>
+                        <p>Tell other alumni and students about your career</p>
+                    </div>
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label asp-for="CurrentJob">Current Job Position</label>
+                        <input asp-for="CurrentJob"
+                               class="form-control"
+                               placeholder="e.g. Software Engineer" />
+                    </div>
+
+                    <div class="form-group">
+                        <label asp-for="Company">Company</label>
+                        <input asp-for="Company"
+                               class="form-control"
+                               placeholder="e.g. Microsoft" />
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- PROFESSIONAL INFORMATION -->
+            <div class="edit-card">
+
+                <div class="section-title">
+                    <div class="section-icon">⭐</div>
+                    <div>
+                        <h4>Professional Information</h4>
+                        <p>Share your skills and experience</p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+
+                    <label asp-for="Skills">Skills</label>
+
+                    <input asp-for="Skills"
+                           class="form-control"
+                           placeholder="e.g. C#, ASP.NET, SQL, Python, Machine Learning" />
+
+                    <small class="form-help">
+                        Separate multiple skills with commas.
+                    </small>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label asp-for="Bio">About Me</label>
+
+                    <textarea asp-for="Bio"
+                              class="form-control bio-input"
+                              rows="5"
+                              placeholder="Write a short description about yourself, your experience, interests and career journey..."></textarea>
+
+                </div>
+
+            </div>
+
+
+            <!-- PROFILE IMAGE -->
+            <div class="edit-card">
+
+                <div class="section-title">
+                    <div class="section-icon">📷</div>
+                    <div>
+                        <h4>Profile Picture</h4>
+                        <p>Add a profile image for your alumni profile</p>
+                    </div>
+                </div>
+
+                <div class="form-group">
+
+                    <label asp-for="ProfileImage">Profile Image</label>
+
+                    <input asp-for="ProfileImage"
+                           class="form-control"
+                           placeholder="Enter image path or URL" />
+
+                    <small class="form-help">
+                        Example: /images/profile.jpg
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- BUTTONS -->
+            <div class="edit-actions">
+
+                <a asp-controller="AlumniProfile"
+                   asp-action="Index"
+                   class="cancel-btn">
+                    Cancel
+                </a>
+
+                <button type="submit"
+                        class="edit-profile-btn">
+                    ✓ Save Changes
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
+```

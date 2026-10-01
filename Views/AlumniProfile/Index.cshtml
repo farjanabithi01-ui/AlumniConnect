@@ -1,0 +1,190 @@
+﻿@model AlumniNetworking.Web.Models.Alumni
+
+@{
+    ViewData["Title"] = "Alumni Profile";
+    ViewData["HideNavbar"] = "true";
+}
+
+<div class="profile-layout">
+
+
+    <!-- MAIN CONTENT -->
+    <main class="profile-main">
+
+        <!-- TOP BAR -->
+        <div class="profile-topbar">
+
+            <div>
+                <h1>My Profile</h1>
+
+                <p>
+                    Manage your professional profile.
+                </p>
+            </div>
+
+            <div class="top-user">
+                👤 @Model.Name
+            </div>
+
+        </div>
+
+
+        <!-- PROFILE HEADER -->
+        <!-- PROFILE HEADER -->
+        <section class="profile-header-card">
+
+            <div class="profile-picture">
+                👤
+            </div>
+
+            <div class="profile-header-info">
+
+                <span class="profile-badge">
+                    Alumni
+                </span>
+
+                <h2>@Model.Name</h2>
+
+                
+
+                <div class="profile-actions">
+
+                    <a asp-controller="AlumniProfile"
+                       asp-action="Edit"
+                       class="edit-profile-btn">
+                        ✏️ Edit Profile
+                    </a>
+
+                    <a asp-controller="Message"
+                       asp-action="Index"
+                       class="profile-message-btn">
+                        💬 Messages
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PROFESSIONAL INFORMATION -->
+        <section class="profile-information">
+
+            <h2>Professional Information</h2>
+
+            <div class="information-grid">
+
+                <div class="information-item">
+                    <label>Full Name</label>
+                    <p>@Model.Name</p>
+                </div>
+
+                <div class="information-item">
+                    <label>Email</label>
+                    <p>@Model.Email</p>
+                </div>
+
+                <div class="information-item">
+                    <label>Alumni ID</label>
+                    <p>
+                        <i class="bi bi-card-text"></i>
+                        @Model.AlumniId
+                    </p>
+                </div>
+
+                <div class="information-item">
+                    <label>Department</label>
+                    <p>@Model.Department</p>
+                </div>
+
+                <div class="information-item">
+                    <label>Graduation Year</label>
+                    <p>@Model.GraduationYear</p>
+                </div>
+
+                <div class="information-item">
+                    <label>Current Job</label>
+                    <p>@Model.CurrentJob</p>
+                </div>
+
+                <div class="information-item">
+                    <label>Company</label>
+                    <p>@Model.Company</p>
+                </div>
+
+                <div class="information-item">
+                    <label>Profile Status</label>
+                    <p class="profile-status">
+                        <span class="status-dot"></span>
+                        Active
+                    </p>
+                </div>
+
+                <div class="information-item">
+                    <label>Account Type</label>
+                    <p>Alumni</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT -->
+        <section class="profile-information">
+
+            <h2>About Me</h2>
+
+            <p class="about-text">
+
+                @if (!string.IsNullOrEmpty(Model.Bio))
+                {
+                    @Model.Bio
+                }
+                else
+                {
+                    <span>
+                        This alumni has not added an introduction yet.
+                    </span>
+                }
+
+            </p>
+
+        </section>
+
+        <!--Skills -->
+
+        <section class="profile-information">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Skills</h2>
+                    <p>Skills and areas you are interested in.</p>
+                </div>
+            </div>
+
+            @if (!string.IsNullOrWhiteSpace(Model.Skills))
+            {
+                <div class="skills-container">
+
+                    @foreach (var skill in Model.Skills.Split(',', StringSplitOptions.RemoveEmptyEntries))
+                    {
+                        <span class="skill-tag">
+                            @skill.Trim()
+                        </span>
+                    }
+
+                </div>
+            }
+            else
+            {
+                <p class="empty-profile-text">
+                    No skills have been added yet.
+                </p>
+            }
+
+        </section>
+
+    </main>
+
+</div>

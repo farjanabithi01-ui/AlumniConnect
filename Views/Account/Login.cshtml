@@ -1,0 +1,128 @@
+﻿
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="login-page">
+
+    <div class="login-container">
+
+        <!-- Left: Login Form -->
+        <div class="login-form-section">
+
+            <div class="login-header">
+
+                <div class="login-logo">
+                    🎓 AlumniConnect
+                </div>
+
+                <h1>Welcome Back</h1>
+
+                <p>
+                    Sign in to continue connecting with your alumni community.
+                </p>
+
+            </div>
+
+            @if (ViewBag.Error != null)
+            {
+                <div class="alert alert-danger">
+                    @ViewBag.Error
+                </div>
+            }
+
+            @if (ViewBag.Success != null)
+            {
+                <div class="alert alert-success">
+                    @ViewBag.Success
+                </div>
+            }
+
+            <form asp-action="Login" method="post">
+
+                <div class="login-field">
+                    <label class="form-label">
+                        Email
+                    </label>
+
+                    <input type="email"
+                           name="email"
+                           class="form-control"
+                           placeholder="Enter your email"
+                           required />
+                </div>
+
+                <div class="login-field">
+                    <label class="form-label">
+                        Password
+                    </label>
+
+                    <input type="password"
+                           name="password"
+                           class="form-control"
+                           placeholder="Enter your password"
+                           required />
+                </div>
+
+                <button type="submit"
+                        class="login-button">
+                    Login
+                </button>
+
+            </form>
+
+            <div class="login-register">
+                Don't have an account?
+
+                <a asp-action="Register">
+                    Create an account
+                </a>
+            </div>
+
+        </div>
+
+
+        <!-- Right: Information -->
+        <div class="login-info-section">
+
+            <div class="login-info-content">
+
+                <div class="login-info-icon">
+                    🌐
+                </div>
+
+                <h2>Stay Connected.</h2>
+
+                <p>
+                    Connect with alumni, discover career opportunities,
+                    find mentors, and stay involved with your university
+                    community.
+                </p>
+
+                <div class="login-highlights">
+
+                    <div>
+                        <span>✓</span>
+                        <p>Connect with alumni</p>
+                    </div>
+
+                    <div>
+                        <span>✓</span>
+                        <p>Find career opportunities</p>
+                    </div>
+
+                    <div>
+                        <span>✓</span>
+                        <p>Discover mentors</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+```

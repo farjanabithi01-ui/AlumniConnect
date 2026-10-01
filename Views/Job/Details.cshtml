@@ -1,0 +1,137 @@
+﻿@model AlumniNetworking.Web.Models.Job
+
+@{
+    ViewData["Title"] = "Job Details";
+}
+
+<div class="job-details-page">
+
+    <!-- Back Link -->
+    <div class="job-details-container">
+
+        <a asp-controller="Job"
+           asp-action="Index"
+           class="back-to-jobs">
+            ← Back to Jobs
+        </a>
+
+
+        <!-- Main Job Card -->
+        <div class="job-details-card">
+
+            <!-- Header -->
+            <div class="job-details-header">
+
+                <div class="job-company-logo">
+                    @if (!string.IsNullOrEmpty(Model.Company))
+                    {
+                        @Model.Company.Substring(0, 1).ToUpper()
+                    }
+                    else
+                    {
+                        <span>J</span>
+                    }
+                </div>
+
+                <div class="job-details-title">
+
+                    <span class="job-eyebrow">
+                        JOB OPPORTUNITY
+                    </span>
+
+                    <h1>@Model.Title</h1>
+
+                    <h3>@Model.Company</h3>
+
+                </div>
+
+            </div>
+
+
+            <!-- Job Information -->
+            <div class="job-info-grid">
+
+                <div class="job-info-item">
+
+                    <span class="job-info-icon">📍</span>
+
+                    <div>
+                        <small>Location</small>
+                        <strong>@Model.Location</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="job-info-item">
+
+                    <span class="job-info-icon">📅</span>
+
+                    <div>
+                        <small>Posted Date</small>
+                        <strong>
+                            @Model.PostedDate.ToString("dd MMMM yyyy")
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <div class="job-info-item">
+
+                    <span class="job-info-icon">👤</span>
+
+                    <div>
+                        <small>Posted By</small>
+                        <strong>@Model.PostedBy</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <hr />
+
+
+            <!-- Description -->
+            <div class="job-description-section">
+
+                <h2>Job Description</h2>
+
+                <p>
+                    @Model.Description
+                </p>
+
+            </div>
+
+
+            <!-- Application Section -->
+            <div class="job-apply-section">
+
+                <div>
+
+                    <h3>Interested in this opportunity?</h3>
+
+                    <p>
+                        Apply for this position and take the next step
+                        toward your career.
+                    </p>
+
+                </div>
+
+                <a asp-controller="Job"
+                   asp-action="Apply"
+                   asp-route-id="@Model.Id"
+                   class="apply-job-btn">
+                    Apply for Job
+                    <span>→</span>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

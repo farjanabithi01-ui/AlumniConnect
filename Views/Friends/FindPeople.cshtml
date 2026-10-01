@@ -1,0 +1,403 @@
+﻿
+@model List<AlumniNetworking.Web.ViewModels.FriendViewModel>
+
+@{
+    ViewData["Title"] = "Find People";
+}
+
+<div class="find-people-page">
+
+    <div class="find-people-container">
+
+        <!-- HEADER -->
+        <div class="find-people-header">
+
+            <div>
+                <h1>Find People</h1>
+                <p>
+                    Discover students and alumni and grow your professional network.
+                </p>
+            </div>
+
+            <div class="people-navigation">
+
+                <a asp-controller="Friends"
+                   asp-action="Index"
+                   class="people-nav-btn">
+                    👥 My Friends
+                </a>
+
+                <a asp-controller="Friends"
+                   asp-action="Requests"
+                   class="people-nav-btn">
+                    📩 Friend Requests
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- SEARCH SECTION -->
+        <div class="people-search-card">
+
+            <div class="search-title">
+                <div class="search-icon">🔎</div>
+
+                <div>
+                    <h3>Discover People</h3>
+                    <p>Search for students and alumni in your network.</p>
+                </div>
+            </div>
+
+
+            <form asp-controller="Friends"
+                  asp-action="FindPeople"
+                  method="get">
+
+                <div class="people-search-grid">
+
+                    <!-- SEARCH -->
+                    <div class="search-field">
+
+                        <label>Search</label>
+
+                        <div class="search-input-wrapper">
+
+                            <span>🔎</span>
+
+                            <input type="text"
+                                   name="search"
+                                   value="@Context.Request.Query["search"]"
+                                   placeholder="Name, department or company" />
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- DEPARTMENT -->
+                    <div class="search-field">
+
+                        <label>Department</label>
+
+                        <div class="search-input-wrapper">
+
+                            <span>🎓</span>
+
+                            <input type="text"
+                                   name="department"
+                                   value="@Context.Request.Query["department"]"
+                                   placeholder="e.g. Computer Science" />
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- TYPE -->
+                    <div class="search-field">
+
+                        <label>People Type</label>
+
+                        <select name="type">
+
+                            @if (Context.Request.Query["type"] == "")
+                            {
+                                <option value="" selected>Everyone</option>
+                            }
+                            else
+                            {
+                                <option value="">Everyone</option>
+                            }
+
+                            @if (Context.Request.Query["type"] == "Student")
+                            {
+                                <option value="Student" selected>Students</option>
+                            }
+                            else
+                            {
+                                <option value="Student">Students</option>
+                            }
+
+                            @if (Context.Request.Query["type"] == "Alumni")
+                            {
+                                <option value="Alumni" selected>Alumni</option>
+                            }
+                            else
+                            {
+                                <option value="Alumni">Alumni</option>
+                            }
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- BUTTON -->
+                    <div class="search-button-area">
+
+                        <button type="submit"
+                                class="people-search-btn">
+                            🔎 Search
+                        </button>
+
+                        <a asp-controller="Friends"
+                           asp-action="FindPeople"
+                           class="clear-search-btn">
+                            Clear
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <!-- RESULTS HEADER -->
+        <div class="people-results-header">
+
+            <div>
+                <h3>People</h3>
+
+                @if (Model != null)
+                {
+                    <span>@Model.Count people found</span>
+                }
+            </div>
+
+        </div>
+
+
+        @if (Model == null || Model.Count == 0)
+        {
+            <!-- EMPTY STATE -->
+
+            <div class="people-empty-state">
+
+                <div class="empty-icon">
+                    🔎
+                </div>
+
+                <h3>No people found</h3>
+
+                <p>
+                    Try changing your search or filters to discover more people.
+                </p>
+
+            </div>
+        }
+        else
+        {
+            <!-- PEOPLE GRID -->
+
+            <div class="people-grid">
+
+                @foreach (var person in Model)
+                {
+                    <div class="person-card">
+
+                        <!-- PROFILE TOP -->
+                        <div class="person-card-top">
+
+                            @if (!string.IsNullOrEmpty(person.ProfileImage))
+                            {
+                                <img src="@person.ProfileImage"
+                                     alt="@person.Name"
+                                     class="person-avatar" />
+                            }
+                            else
+                            {
+                                <div class="person-avatar person-avatar-placeholder">
+                                    👤
+                                </div>
+                            }
+
+
+                            <!-- USER TYPE -->
+                            @if (person.UserType == "Student")
+                            {
+                                <span class="person-type student-type">
+                                    Student
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="person-type alumni-type">
+                                    Alumni
+                                </span>
+                            }
+
+                        </div>
+
+
+                        <!-- PERSON INFO -->
+                        <div class="person-info">
+
+                            <h3>@person.Name</h3>
+
+                            @if (!string.IsNullOrEmpty(person.Department))
+                            {
+                                <p class="person-department">
+                                    🎓 @person.Department
+                                </p>
+                            }
+
+
+                            <!-- STUDENT INFORMATION -->
+                            @if (person.UserType == "Student")
+                            {
+                                @if (!string.IsNullOrEmpty(person.StudentId))
+                                {
+                                    <div class="person-detail">
+                                        <span>Student ID</span>
+                                        <strong>@person.StudentId</strong>
+                                    </div>
+                                }
+                            }
+
+
+                            <!-- ALUMNI INFORMATION -->
+                            @if (person.UserType == "Alumni")
+                            {
+                                @if (!string.IsNullOrEmpty(person.GraduationYear))
+                                {
+                                    <div class="person-detail">
+                                        <span>Graduated</span>
+                                        <strong>@person.GraduationYear</strong>
+                                    </div>
+                                }
+
+                                @if (!string.IsNullOrEmpty(person.CurrentJob))
+                                {
+                                    <div class="person-detail">
+                                        <span>Position</span>
+                                        <strong>@person.CurrentJob</strong>
+                                    </div>
+                                }
+
+                                @if (!string.IsNullOrEmpty(person.Company))
+                                {
+                                    <div class="person-detail">
+                                        <span>Company</span>
+                                        <strong>🏢 @person.Company</strong>
+                                    </div>
+                                }
+                            }
+
+
+                            <!-- SKILLS -->
+                            @if (!string.IsNullOrEmpty(person.Skills))
+                            {
+                                <div class="person-skills">
+
+                                    <span class="skills-label">
+                                        Skills
+                                    </span>
+
+                                    <p>
+                                        @person.Skills
+                                    </p>
+
+                                </div>
+                            }
+
+                        </div>
+
+
+                        <!-- ACTIONS -->
+                        <div class="person-actions">
+
+                            <a asp-controller="Friends"
+                               asp-action="ViewProfile"
+                               asp-route-email="@person.Email"
+                               asp-route-type="@person.UserType"
+                               class="view-profile-btn">
+                                View Profile
+                            </a>
+
+
+                            @if (person.FriendshipStatus == "None")
+                            {
+                                <form asp-controller="Friends"
+                                      asp-action="SendRequest"
+                                      method="post">
+
+                                    @Html.AntiForgeryToken()
+
+                                    <input type="hidden"
+                                           name="receiverEmail"
+                                           value="@person.Email" />
+
+                                    <input type="hidden"
+                                           name="receiverType"
+                                           value="@person.UserType" />
+
+                                    <button type="submit"
+                                            class="add-friend-btn">
+                                        + Add Friend
+                                    </button>
+
+                                </form>
+                            }
+                            else if (person.FriendshipStatus == "RequestSent")
+                            {
+                                <form asp-controller="Friends"
+                                      asp-action="CancelRequest"
+                                      method="post">
+
+                                    @Html.AntiForgeryToken()
+
+                                    <input type="hidden"
+                                           name="id"
+                                           value="@person.FriendshipId" />
+
+                                    <button type="submit"
+                                            class="cancel-request-btn"
+                                            onclick="return confirm('Cancel this friend request?');">
+                                        Cancel Request
+                                    </button>
+
+                                </form>
+                            }
+                            else if (person.FriendshipStatus == "RequestReceived")
+                            {
+                                <form asp-controller="Friends"
+                                      asp-action="Accept"
+                                      method="post">
+
+                                    @Html.AntiForgeryToken()
+
+                                    <input type="hidden"
+                                           name="id"
+                                           value="@person.FriendshipId" />
+
+                                    <button type="submit"
+                                            class="accept-request-btn">
+                                        ✓ Accept
+                                    </button>
+
+                                </form>
+                            }
+                            else if (person.FriendshipStatus == "Friends")
+                            {
+                                <span class="friends-status">
+                                    ✓ Friends
+                                </span>
+                            }
+
+                        </div>
+
+                    </div>
+                }
+
+            </div>
+        }
+
+    </div>
+
+</div>
+```

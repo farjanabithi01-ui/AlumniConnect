@@ -1,0 +1,87 @@
+﻿@model IEnumerable<AlumniNetworking.Web.Models.JobApplication>
+
+@{
+    ViewData["Title"] = "My Applications";
+    var jobs = ViewBag.Jobs as List<AlumniNetworking.Web.Models.Job>;
+}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">My Applications</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            You haven't applied for any jobs yet.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+
+                <thead>
+                    <tr>
+                        <th>Job</th>
+                        <th>Company</th>
+                        <th>Cover Letter</th>
+                        <th>Status</th>
+                        <th>Applied Date</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var application in Model)
+                    {
+                        var job = jobs?.FirstOrDefault(j => j.Id == application.JobId);
+
+                        <tr>
+                            <td>
+                                @(job?.Title ?? "Job not found")
+                            </td>
+
+                            <td>
+                                @(job?.Company ?? "N/A")
+                            </td>
+
+                            <td>
+                                @application.CoverLetter
+                            </td>
+
+                            <td>
+                                <p>
+                                    <strong>Status:</strong>
+
+                                    @if (application.Status == "Accepted")
+                                    {
+                                        <span class="badge bg-success">
+                                            Accepted
+                                        </span>
+                                    }
+                                    else if (application.Status == "Rejected")
+                                    {
+                                        <span class="badge bg-danger">
+                                            Rejected
+                                        </span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-warning text-dark">
+                                            Pending
+                                        </span>
+                                    }
+                                </p>
+                            </td>
+
+                            <td>
+                                @application.AppliedDate.ToString("dd MMM yyyy")
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+
+            </table>
+        </div>
+    }
+
+</div>

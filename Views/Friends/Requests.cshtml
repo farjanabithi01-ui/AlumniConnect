@@ -1,0 +1,236 @@
+﻿
+@model List<AlumniNetworking.Web.ViewModels.FriendViewModel>
+
+@{
+    ViewData["Title"] = "Friend Requests";
+}
+
+<div class="friend-requests-page">
+
+    <!-- Page Header -->
+    <div class="requests-header">
+
+        <div>
+            <h2>
+                <span class="header-icon">📩</span>
+                Friend Requests
+            </h2>
+
+            <p>
+                People who want to connect with you
+            </p>
+        </div>
+
+        <a asp-controller="Friends"
+           asp-action="Index"
+           class="back-friends-btn">
+
+            <span>←</span>
+            My Friends
+
+        </a>
+
+    </div>
+
+
+    @if (Model == null || Model.Count == 0)
+    {
+        <!-- Empty State -->
+        <div class="requests-empty">
+
+            <div class="requests-empty-icon">
+                📭
+            </div>
+
+            <h3>No friend requests</h3>
+
+            <p>
+                You don't have any pending requests right now.
+            </p>
+
+            <a asp-controller="Friends"
+               asp-action="FindPeople"
+               class="find-people-btn">
+
+                Find People
+
+            </a>
+
+        </div>
+    }
+    else
+    {
+        <!-- Requests Grid -->
+        <div class="requests-grid">
+
+            @foreach (var request in Model)
+            {
+                <div class="request-card">
+
+                    <div class="request-card-body">
+
+                        <!-- Profile Image -->
+                        <div class="request-image-wrapper">
+
+                            @if (!string.IsNullOrEmpty(request.ProfileImage))
+                            {
+                                <img src="@request.ProfileImage"
+                                     alt="@request.Name"
+                                     class="request-profile-image" />
+                            }
+                            else
+                            {
+                                <div class="request-default-image">
+                                    👤
+                                </div>
+                            }
+
+                        </div>
+
+
+                        <!-- Name -->
+                        <h4 class="request-name">
+                            @request.Name
+                        </h4>
+
+
+                        <!-- User Type -->
+                        @if (request.UserType == "Student")
+                        {
+                            <span class="request-badge student-request-badge">
+                                Student
+                            </span>
+                        }
+                        else
+                        {
+                            <span class="request-badge alumni-request-badge">
+                                Alumni
+                            </span>
+                        }
+
+
+                        <!-- Department -->
+                        @if (!string.IsNullOrEmpty(request.Department))
+                        {
+                            <p class="request-info">
+                                <span>🎓</span>
+                                @request.Department
+                            </p>
+                        }
+
+
+                        <!-- Student Information -->
+                        @if (request.UserType == "Student")
+                        {
+                            @if (!string.IsNullOrEmpty(request.StudentId))
+                            {
+                                <p class="request-secondary-info">
+                                    Student ID:
+                                    <strong>@request.StudentId</strong>
+                                </p>
+                            }
+                        }
+
+
+                        <!-- Alumni Information -->
+                        @if (request.UserType == "Alumni")
+                        {
+                            @if (!string.IsNullOrEmpty(request.GraduationYear))
+                            {
+                                <p class="request-secondary-info">
+                                    🎓 Graduated:
+                                    <strong>@request.GraduationYear</strong>
+                                </p>
+                            }
+
+                            @if (!string.IsNullOrEmpty(request.CurrentJob))
+                            {
+                                <p class="request-info">
+                                    <span>💼</span>
+                                    @request.CurrentJob
+                                </p>
+                            }
+
+                            @if (!string.IsNullOrEmpty(request.Company))
+                            {
+                                <p class="request-secondary-info">
+                                    <span>🏢</span>
+                                    @request.Company
+                                </p>
+                            }
+                        }
+
+
+                        <!-- Skills -->
+                        @if (!string.IsNullOrEmpty(request.Skills))
+                        {
+                            <div class="request-skills">
+
+                                <span class="request-skills-label">
+                                    Skills
+                                </span>
+
+                                <p>
+                                    @request.Skills
+                                </p>
+
+                            </div>
+                        }
+
+
+                        <!-- Actions -->
+                        <div class="request-actions">
+
+                            <form asp-controller="Friends"
+                                  asp-action="Accept"
+                                  method="post">
+
+                                @Html.AntiForgeryToken()
+
+                                <input type="hidden"
+                                       name="id"
+                                       value="@request.FriendshipId" />
+
+                                <button type="submit"
+                                        class="accept-request-btn">
+
+                                    <span>✓</span>
+                                    Accept
+
+                                </button>
+
+                            </form>
+
+
+                            <form asp-controller="Friends"
+                                  asp-action="Reject"
+                                  method="post">
+
+                                @Html.AntiForgeryToken()
+
+                                <input type="hidden"
+                                       name="id"
+                                       value="@request.FriendshipId" />
+
+                                <button type="submit"
+                                        class="reject-request-btn">
+
+                                    <span>✕</span>
+                                    Reject
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+
+        </div>
+    }
+
+</div>
+```

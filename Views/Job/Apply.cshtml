@@ -1,0 +1,184 @@
+﻿@model AlumniNetworking.Web.Models.Job
+
+@{
+    ViewData["Title"] = "Apply for Job";
+}
+
+<div class="job-apply-page">
+
+    <div class="job-apply-container">
+
+        <!-- Back -->
+        <a asp-controller="Job"
+           asp-action="Details"
+           asp-route-id="@Model.Id"
+           class="apply-back-link">
+            ← Back to Job Details
+        </a>
+
+
+        <!-- Application Card -->
+        <div class="job-apply-card">
+
+            <!-- Header -->
+            <div class="apply-header">
+
+                <div class="apply-icon">
+                    💼
+                </div>
+
+                <div>
+                    <span class="job-eyebrow">
+                        JOB APPLICATION
+                    </span>
+
+                    <h1>Apply for this Position</h1>
+
+                    <p>
+                        Take the next step in your career by submitting
+                        your application.
+                    </p>
+                </div>
+
+            </div>
+
+
+            <!-- Job Summary -->
+            <div class="apply-job-summary">
+
+                <div class="apply-company-logo">
+
+                    @if (!string.IsNullOrEmpty(Model.Company))
+                    {
+                        @Model.Company.Substring(0, 1).ToUpper()
+                    }
+                    else
+                    {
+                        <span>J</span>
+                    }
+
+                </div>
+
+                <div class="apply-job-info">
+
+                    <h2>@Model.Title</h2>
+
+                    <div class="apply-company">
+                        @Model.Company
+                    </div>
+
+                    <div class="apply-location">
+                        📍 @Model.Location
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Application Form -->
+            <form asp-controller="Job"
+                  asp-action="Apply"
+                  method="post"
+                  class="job-application-form">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden"
+                       name="jobId"
+                       value="@Model.Id" />
+
+
+                <!-- Cover Letter -->
+                <div class="form-section">
+
+                    <div class="form-label-row">
+
+                        <label for="coverLetter">
+                            Cover Letter
+                        </label>
+
+                        <span>
+                            Required
+                        </span>
+
+                    </div>
+
+                    <p class="form-help">
+                        Introduce yourself and explain why you are a good
+                        fit for this position.
+                    </p>
+
+                    <textarea id="coverLetter"
+                              name="coverLetter"
+                              class="cover-letter-input"
+                              rows="9"
+                              maxlength="2000"
+                              placeholder="Write your cover letter here..."></textarea>
+
+                    <div class="character-count">
+                        <span id="characterCount">0</span> / 2000
+                    </div>
+
+                </div>
+
+
+                <!-- Notice -->
+                <div class="application-notice">
+
+                    <span class="notice-icon">ℹ</span>
+
+                    <p>
+                        Make sure your cover letter is clear, professional,
+                        and relevant to the position before submitting.
+                    </p>
+
+                </div>
+
+
+                <!-- Actions -->
+                <div class="application-actions">
+
+                    <a asp-controller="Job"
+                       asp-action="Details"
+                       asp-route-id="@Model.Id"
+                       class="cancel-application-btn">
+                        Cancel
+                    </a>
+
+                    <button type="submit"
+                            class="submit-application-btn">
+                        Submit Application
+                        <span>→</span>
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    <script>
+
+        const coverLetter = document.getElementById("coverLetter");
+        const characterCount = document.getElementById("characterCount");
+
+        if (coverLetter && characterCount) {
+
+            coverLetter.addEventListener("input", function() {
+
+                characterCount.textContent = this.value.length;
+
+            });
+
+        }
+
+    </script>
+}

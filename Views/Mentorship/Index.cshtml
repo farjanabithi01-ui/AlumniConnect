@@ -1,0 +1,73 @@
+﻿@model IEnumerable<AlumniNetworking.Web.Models.Alumni>
+
+@{
+    ViewData["Title"] = "Find a Mentor";
+}
+
+<div class="container mt-5">
+
+    <div class="text-center mb-5">
+        <h2>Find a Mentor</h2>
+        <p class="text-muted">
+            Connect with experienced alumni and get career guidance.
+        </p>
+    </div>
+
+
+
+    <div class="row">
+
+        @foreach (var alumni in Model)
+        {
+            <div class="col-md-4 mb-4">
+
+                <div class="card shadow-sm h-100">
+
+                    <div class="card-body text-center">
+
+                        <div class="rounded-circle bg-secondary text-white
+                            d-inline-flex align-items-center
+                            justify-content-center"
+                             style="width:80px; height:80px; font-size:30px;">
+
+                            @alumni.Name.Substring(0, 1).ToUpper()
+
+                        </div>
+
+                        <h4 class="mt-3">
+                            @alumni.Name
+                        </h4>
+
+                        <p class="text-muted">
+                            @alumni.Department
+                        </p>
+
+                        <p>
+                            <strong>Graduation:</strong>
+                            @alumni.GraduationYear
+                        </p>
+
+                        <p>
+                            <strong>Current Job:</strong>
+                            @(string.IsNullOrEmpty(alumni.CurrentJob)
+                                ? "Not specified"
+                                : alumni.CurrentJob)
+                        </p>
+
+                        <a asp-controller="Mentorship"
+                           asp-action="Request"
+                           asp-route-id="@alumni.Id"
+                           class="btn btn-primary">
+                            Request Mentorship
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</div>

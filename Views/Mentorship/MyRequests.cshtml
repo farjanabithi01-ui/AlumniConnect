@@ -1,0 +1,83 @@
+﻿@model IEnumerable<AlumniNetworking.Web.Models.MentorshipRequest>
+
+@{
+    ViewData["Title"] = "My Mentorship Requests";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">My Mentorship Requests</h2>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            You haven't sent any mentorship requests yet.
+        </div>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-bordered table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Alumni Email</th>
+                        <th>Message</th>
+                        <th>Status</th>
+                        <th>Request Date</th>
+                        <th>Cancel</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var request in Model)
+                    {
+                        <tr>
+                            <td>@request.AlumniEmail</td>
+                            <td>@request.Message</td>
+                            <td>
+                                @if (request.Status == "Pending")
+                                {
+                                    <span class="badge bg-warning text-dark">
+                                        Pending
+                                    </span>
+                                }
+                                else if (request.Status == "Accepted")
+                                {
+                                    <span class="badge bg-success">
+                                        Accepted
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">
+                                        @request.Status
+                                    </span>
+                                }
+                            </td>
+                            <td>
+                                @request.RequestDate.ToString("dd MMM yyyy")
+                            </td>
+                            <td>
+                                @if (request.Status == "Pending")
+                                {
+                                    <form asp-controller="Mentorship"
+                                          asp-action="CancelRequest"
+                                          method="post"
+                                          onsubmit="return confirm('Are you sure you want to cancel this request?');">
+
+                                        <input type="hidden" name="id" value="@request.Id" />
+
+                                        <button type="submit" class="btn btn-warning">
+                                            Cancel Request
+                                        </button>
+
+                                    </form>
+                                }
+
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>
